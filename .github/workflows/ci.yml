@@ -9,11 +9,9 @@ on:
 jobs:
   run_tests:
     runs-on: ubuntu-latest
-    container:
-      image: python:3.9-slim-buster
     steps:
       - uses: actions/checkout@v4
-      - name: Install make and run tests
+      - name: Check tooling and run tests
         run: |
-          apt-get update && apt-get install -y make
+          make --version
           make test
